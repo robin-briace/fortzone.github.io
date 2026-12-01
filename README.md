@@ -1,17 +1,14 @@
 # Fortzone
 
-Prototype de jeu web 3D inspiré des arènes de combat et de construction.
+Prototype de jeu web inspiré des arènes de combat et de construction.
 
 ## Jouer
 
-Le jeu utilise Three.js via CDN. Ouvrez `index.html` ou utilisez GitHub Pages.
+Le jeu est disponible sur GitHub Pages dès que la page est publiée.
 
-### Contrôles
+- **ZQSD / WASD** : se déplacer
+- **Souris** : viser
+- **Clic gauche** : tirer
+- **R** : recharger
 
-- Souris : viser
-- Clic gauche : tirer / construire
-- ZQSD ou WASD : se déplacer
-- Espace : sauter
-- 1 à 4 : changer d’arme ou construire
-- R : recharger
-- Échap : libérer le pointeur
+Aucune dépendance n'est nécessaire : ouvrez simplement `index.html`.

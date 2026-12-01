@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fortzone — Arene de combat</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <canvas id="game"></canvas>
+
+  <div id="menu" class="overlay">
+    <div class="panel">
+      <div class="logo">FORTZONE</div>
+      <p class="tagline">ARÈNE MULTI-STYLE</p>
+      <button id="play">JOUER</button>
+      <div class="controls">
+        <span><kbd>ZQSD</kbd> Se déplacer</span>
+        <span><kbd>SOURIS</kbd> Viser</span>
+        <span><kbd>CLIC</kbd> Tirer</span>
+        <span><kbd>ESPACE</kbd> Sauter</span>
+      </div>
+    </div>
+  </div>
+
+  <div id="hud" hidden>
+    <div class="topbar"><span id="zone">ZONE</span><span id="players">10 JOUEURS</span></div>
+    <div id="health"><span></span><b id="hp">100</b></div>
+    <div id="shield"><span></span><b id="sp">50</b></div>
+    <div id="ammo"><b id="mag">30</b><small>/ 120</small></div>
+    <div id="crosshair"></div>
+    <div id="kills">ÉLIMINATIONS <b id="killCount">0</b></div>
+  </div>
+
+  <div id="gameOver" class="overlay" hidden>
+    <div class="panel">
+      <div class="logo">ÉLIminÉ</div>
+      <p id="result">Score : 0</p>
+      <button id="again">REJOUER</button>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
