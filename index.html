@@ -3,45 +3,65 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#10162b">
-  <title>Fortzone — Battle Arena 3D</title>
+  <meta name="theme-color" content="#74aee8">
+  <title>Fortzone — Arena 2D</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <div id="game"></div>
-  <div id="loading" class="loading">CHARGEMENT DE L’ARÈNE…</div>
+  <canvas id="game"></canvas>
 
   <div id="menu" class="overlay">
     <div class="panel">
-      <div class="eyebrow">BATTLE ARENA · 3D</div>
+      <div class="eyebrow">ARENA · BUILD · 2V2</div>
       <h1>FORT<span>ZONE</span></h1>
-      <p class="tagline">100 adversaires. Une seule arène. À toi de jouer.</p>
+      <p class="tagline">Construis, vise et élimine ton adversaire.</p>
       <button id="play">LANCER LA PARTIE</button>
       <div class="controls">
-        <span><kbd>ZQSD</kbd> / <kbd>WASD</kbd> Bouger</span><span><kbd>SOURIS</kbd> Viser</span>
-        <span><kbd>CLIC</kbd> Tirer</span><span><kbd>ESPACE</kbd> Sauter</span>
-        <span><kbd>1–4</kbd> Armes</span><span><kbd>R</kbd> Recharger</span>
+        <span><kbd>ZQSD</kbd> / <kbd>WASD</kbd> Bouger</span>
+        <span><kbd>SOURIS</kbd> Viser</span>
+        <span><kbd>CLIC</kbd> Tirer</span>
+        <span><kbd>ESPACE</kbd> Sauter</span>
+        <span><kbd>Z/X/C</kbd> Mur, rampe, sol</span>
+        <span><kbd>1–4</kbd> Armes · <kbd>R</kbd> Recharger</span>
       </div>
-      <p class="note">Clique dans l’arène pour reprendre la souris · Échap pour la libérer</p>
+      <p class="note">Clic droit : placer une structure · Molette : changer d’arme</p>
     </div>
   </div>
 
   <div id="hud" hidden>
-    <div class="topbar"><div class="pill brand">FORTZONE</div><div class="pill"><span class="dot"></span><b id="alive">100</b> ADVERSAIRES</div><div class="pill"><b id="killCount">0</b> ÉLIMINATIONS</div></div>
+    <div class="topbar">
+      <div class="pill brand">FORTZONE</div>
+      <div class="pill"><b id="kills">0</b> ÉLIMINATIONS</div>
+      <div class="pill"><b id="score">0</b> PV DE BOUE</div>
+    </div>
     <div class="crosshair"><i></i><i></i><i></i><i></i></div>
     <div class="status">
-      <div class="stat-label">BOUCLIER <b id="sp">100</b></div><div class="bar shield"><span id="shieldFill"></span></div>
-      <div class="stat-label">SANTÉ <b id="hp">100</b></div><div class="bar health"><span id="healthFill"></span></div>
+      <div class="stat-label">BOUCLIER <b id="shield">50</b></div>
+      <div class="bar shield"><span id="shieldFill"></span></div>
+      <div class="stat-label">SANTÉ <b id="health">100</b></div>
+      <div class="bar health"><span id="healthFill"></span></div>
     </div>
-    <div class="weapon-info"><div id="weaponName">FUSIL D’ASSAUT</div><div class="ammo"><b id="mag">30</b><span>/ <span id="reserve">180</span></span></div><div id="reloadText"></div></div>
-    <div class="weapon-list"><div data-slot="1"><kbd>1</kbd> PISTOLET</div><div data-slot="2" class="selected"><kbd>2</kbd> FUSIL</div><div data-slot="3"><kbd>3</kbd> FUSIL À POMPE</div><div data-slot="4"><kbd>4</kbd> SNIPER</div></div>
-    <div id="toast"></div>
+    <div class="weapon-info">
+      <div id="weaponName">FUSIL D’ASSAUT</div>
+      <div class="ammo"><b id="mag">30</b><span>/ <span id="reserve">180</span></span></div>
+      <div id="reloadText"></div>
+    </div>
+    <div class="build-list">
+      <div data-build="wall"><kbd>Z</kbd> MUR</div>
+      <div data-build="ramp"><kbd>X</kbd> RAMPE</div>
+      <div data-build="floor"><kbd>C</kbd> SOL</div>
+    </div>
   </div>
 
   <div id="gameOver" class="overlay" hidden>
-    <div class="panel"><div class="eyebrow">FIN DE PARTIE</div><h2 id="endTitle">ÉLIMINÉ</h2><p id="result">Éliminations : 0</p><button id="again">REJOUER</button></div>
+    <div class="panel">
+      <div class="eyebrow">FIN DE PARTIE</div>
+      <h2 id="endTitle">ÉLIMINÉ</h2>
+      <p id="result">Éliminations : 0</p>
+      <button id="again">REJOUER</button>
+    </div>
   </div>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
   <script src="game.js"></script>
 </body>
 </html>
