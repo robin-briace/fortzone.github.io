@@ -12,56 +12,33 @@
 
   <div id="menu" class="overlay">
     <div class="panel">
-      <div class="eyebrow">ARENA · BUILD · 2V2</div>
+      <div class="eyebrow">ARENA · 15 JOUEURS · BUILD</div>
       <h1>FORT<span>ZONE</span></h1>
-      <p class="tagline">Construis, vise et élimine ton adversaire.</p>
+      <p class="tagline">Construis, vise et élimine tes adversaires.</p>
       <button id="play">LANCER LA PARTIE</button>
       <div class="controls">
-        <span><kbd>ZQSD</kbd> / <kbd>WASD</kbd> Bouger</span>
-        <span><kbd>SOURIS</kbd> Viser</span>
-        <span><kbd>CLIC</kbd> Tirer</span>
+        <span><kbd>Z</kbd> / <kbd>S</kbd> Se déplacer</span>
         <span><kbd>ESPACE</kbd> Sauter</span>
-        <span><kbd>Z/X/C</kbd> Mur, rampe, sol</span>
-        <span><kbd>1–4</kbd> Armes · <kbd>R</kbd> Recharger</span>
+        <span><kbd>E</kbd> Recharger</span>
+        <span><kbd>A</kbd> Construire</span>
+        <span><kbd>SOURIS</kbd> Viser</span>
+        <span><kbd>CLIC GAUCHE</kbd> Tirer</span>
       </div>
-      <p class="note">Clic droit : placer une structure · Molette : changer d’arme</p>
+      <p class="note">Z/S : haut/bas sur les rampes · A : placer une structure au curseur</p>
     </div>
   </div>
 
   <div id="hud" hidden>
-    <div class="topbar">
-      <div class="pill brand">FORTZONE</div>
-      <div class="pill"><b id="kills">0</b> ÉLIMINATIONS</div>
-      <div class="pill"><b id="score">0</b> PV DE BOUE</div>
-    </div>
+    <div class="topbar"><div class="pill brand">FORTZONE</div><div class="pill"><b id="alive">15</b> JOUEURS</div><div class="pill"><b id="kills">0</b> ÉLIMINATIONS</div></div>
     <div class="crosshair"><i></i><i></i><i></i><i></i></div>
     <div class="status">
-      <div class="stat-label">BOUCLIER <b id="shield">50</b></div>
-      <div class="bar shield"><span id="shieldFill"></span></div>
-      <div class="stat-label">SANTÉ <b id="health">100</b></div>
-      <div class="bar health"><span id="healthFill"></span></div>
+      <div class="stat-label">BOUCLIER <b id="shield">50</b></div><div class="bar shield"><span id="shieldFill"></span></div>
+      <div class="stat-label">SANTÉ <b id="health">100</b></div><div class="bar health"><span id="healthFill"></span></div>
     </div>
-    <div class="weapon-info">
-      <div id="weaponName">FUSIL D’ASSAUT</div>
-      <div class="ammo"><b id="mag">30</b><span>/ <span id="reserve">180</span></span></div>
-      <div id="reloadText"></div>
-    </div>
-    <div class="build-list">
-      <div data-build="wall"><kbd>Z</kbd> MUR</div>
-      <div data-build="ramp"><kbd>X</kbd> RAMPE</div>
-      <div data-build="floor"><kbd>C</kbd> SOL</div>
-    </div>
+    <div class="weapon-info"><div id="weaponName">FUSIL D’ASSAUT</div><div class="ammo"><b id="mag">30</b><span>/ <span id="reserve">180</span></span></div><div id="reloadText"></div></div>
   </div>
 
-  <div id="gameOver" class="overlay" hidden>
-    <div class="panel">
-      <div class="eyebrow">FIN DE PARTIE</div>
-      <h2 id="endTitle">ÉLIMINÉ</h2>
-      <p id="result">Éliminations : 0</p>
-      <button id="again">REJOUER</button>
-    </div>
-  </div>
-
+  <div id="gameOver" class="overlay" hidden><div class="panel"><div class="eyebrow">FIN DE PARTIE</div><h2 id="endTitle">ÉLIMINÉ</h2><p id="result">Éliminations : 0</p><button id="again">REJOUER</button></div></div>
   <script src="game.js"></script>
 </body>
 </html>
